@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Impressum | OIKOS GmbH</title>
 <meta name="description" content="Impressum der OIKOS GmbH, Krefeld.">
@@ -11,9 +11,14 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://oikos-immobilien.com/impressum.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/noto-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="wrap top">
   <a class="logo" href="index.html" aria-label="OIKOS GmbH, zur Startseite"><img src="assets/logo.png" width="400" height="95" alt="OIKOS GmbH"></a>
@@ -24,11 +29,11 @@
   </nav>
 </header>
 
-<main class="wrap legal">
+<main id="inhalt" tabindex="-1" class="wrap legal">
   <div class="col">
     <a class="back" href="index.html">Zur Startseite</a>
     <h1>Impressum</h1>
-    <h2>Angaben gemäß § 5 DDG</h2>
+    <h2>Angaben gemäß §&nbsp;5 DDG</h2>
     <p>OIKOS GmbH<br>Sollbrüggenstraße 76<br>47800 Krefeld</p>
     <h2>Vertreten durch die Geschäftsführer</h2>
     <p>Stefan Köpper, Bastian Kleine, Johanna Christina Phan, Riccardo Schüren</p>
@@ -37,16 +42,19 @@
     <h2>Kontakt</h2>
     <p>E-Mail: <a href="mailto:info@oikos-immobilien.com">info@oikos-immobilien.com</a><br>Telefon: <a href="tel:+4921514793905">+49&nbsp;2151&nbsp;4793905</a></p>
     <h2>Umsatzsteuer-Identifikationsnummer</h2>
-    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br>DE367847943</p>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß §&nbsp;27a Umsatzsteuergesetz:<br>DE367847943</p>
   </div>
 </main>
 
 <footer class="wrap foot">
-  <span>© 2026 OIKOS GmbH</span>
-  <nav aria-label="Rechtliches">
+  <img class="foot-logo" src="assets/logo.png" width="400" height="95" alt="" loading="lazy">
+  <div class="foot-meta">
+    <span translate="no">© 2026 OIKOS GmbH</span>
+    <nav aria-label="Rechtliches">
     <a href="impressum.html" aria-current="page">Impressum</a>
     <a href="datenschutz.html">Datenschutz</a>
   </nav>
+  </div>
 </footer>
 
 </body>
