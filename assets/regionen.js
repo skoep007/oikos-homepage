@@ -12,11 +12,11 @@ const ORDER = ["kern", "interesse", "einzel", "keiner"];
 // Suchregionen. Nicht genannte Gebiete gelten als "keiner" (derzeit kein Schwerpunkt):
 // Berlin, Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt, Thüringen
 // und Niedersachsen westlich von Oldenburg.
-// Stufen ohne Region (aktuell "kern") werden in der Legende automatisch ausgeblendet.
+// Stufen ohne Region werden in der Legende automatisch ausgeblendet.
 // Optional pro Region: note: "Kurzer Hinweis, der neben der Karte erscheint"
 const REGIONEN = {
   // Interessant
-  "Nordrhein-Westfalen":                    { level: "interesse" },
+  "Nordrhein-Westfalen":                    { level: "kern" },
   "Schleswig-Holstein":                     { level: "interesse" },
   "Hamburg":                                { level: "interesse" },
   "Bremen":                                 { level: "interesse" },
