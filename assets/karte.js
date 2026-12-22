@@ -10,8 +10,7 @@ const DATA = {"w":600.0,"h":803.4,"states":[{"name":"Baden-Württemberg","d":"M2
 const $ = (s, r = document) => r.querySelector(s);
 const NS = "http://www.w3.org/2000/svg";
 const levelOf = n => (REGIONEN[n] && REGIONEN[n].level) || "keiner";
-const fillOf = l => ({ kern: "var(--accent)", interesse: "var(--teal)", einzel: "url(#hatch)", keiner: "var(--none)" })[l];
-const swatch = l => `<svg class="sw" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect width="20" height="20" rx="2" style="fill:${fillOf(l)};stroke:rgba(233,240,243,.3)"/></svg>`;
+const swatch = l => `<svg class="sw" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect class="lvl-${l} sw-r" width="20" height="20" rx="2"/></svg>`;
 
 // Karte aufbauen
 const svg = $("#map");
@@ -37,11 +36,9 @@ DATA.states.forEach(s => {
   p.setAttribute("d", s.d);
   p.setAttribute("fill-rule", "evenodd");
   p.setAttribute("class", "state lvl-" + lvl);
-  p.setAttribute("tabindex", "0");
-  p.setAttribute("role", "button");
-  p.setAttribute("aria-pressed", "false");
-  p.setAttribute("aria-label", `${s.name}, ${LEVELS[lvl].label}`);
-  bind(p, s.name, true);
+  // Tastatur und Screenreader nutzen die Liste neben der Karte
+  p.setAttribute("aria-hidden", "true");
+  bind(p, s.name, false);
   gStates.appendChild(p);
   stateEls.set(s.name, { el: p, d: s.d });
 });
@@ -87,7 +84,7 @@ ORDER.forEach(l => {
 // Firmensitz in der Legende
 const seatRow = document.createElement("div");
 seatRow.className = "level";
-seatRow.innerHTML = `<p class="seat-head"><svg class="sw" viewBox="0 ${-(ROOF_W - ROOF_H) / 2} ${ROOF_W} ${ROOF_W}" width="20" height="20" aria-hidden="true"><polygon points="${ROOF_POINTS}" style="fill:var(--ink)"/></svg><span>Sitz der Gesellschaft</span></p><p class="level-text">Krefeld</p>`;
+seatRow.innerHTML = `<p class="seat-head"><svg class="sw" viewBox="0 ${-(ROOF_W - ROOF_H) / 2} ${ROOF_W} ${ROOF_W}" width="20" height="20" aria-hidden="true"><polygon class="sw-roof" points="${ROOF_POINTS}"/></svg><span>Sitz der Gesellschaft</span></p><p class="level-text">Krefeld</p>`;
 levelsEl.appendChild(seatRow);
 
 levelsEl.addEventListener("click", e => {
@@ -115,7 +112,6 @@ function render() {
   hov.setAttribute("d", hovered && hovered !== selected ? stateEls.get(hovered).d : "");
   stateEls.forEach((v, n) => {
     v.el.classList.toggle("dim", !!filter && levelOf(n) !== filter);
-    v.el.setAttribute("aria-pressed", String(n === selected));
   });
   document.querySelectorAll(".region").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.state === selected)));
   document.querySelectorAll(".level-head").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.level === filter)));
